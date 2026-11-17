@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Device List View -->
+    <record id="view_prime_device_list" model="ir.ui.view">
+        <field name="name">mis.device.prime.list</field>
+        <field name="model">mis.device</field>
+        <field name="arch" type="xml">
+            <list create="false" delete="false" edit="false"
+                  decoration-muted="state == 'inactive'">
+                <field name="imei_no"/>
+                <field name="installed_date"/>
+                <field name="expiration_time"/>
+                <field name="state"/>
+                <field name="active" string="Live"/>
+                <button name="action_create_prime_subtask"
+                        type="object"
+                        string="Create Task"
+                        class="btn-link"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Project Task Form -->
+    <record id="view_task_form_prime_devices" model="ir.ui.view">
+        <field name="name">project.task.form.prime.devices</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="prime_devices" string="Devices">
+                    <field name="prime_device_ids"
+                           readonly="1"
+                           context="{'prime_task_id': id}"
+                           mode="list"
+                           views="{'list': 'prime_shifting_import.view_prime_device_list'}"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
