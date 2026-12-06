@@ -196,7 +196,7 @@ class MisDeviceInstallation(models.Model):
             employee_ids = [
                 id
                 for employee in vals.get("employee_ids", [])
-                for id in employee[2]
+                for id in (employee[2] if len(employee) > 2 and employee[2] else [])
                 if id not in installation.employee_ids.ids
             ]
             summary = _(f"Installation {installation.name} has been assigned.")
