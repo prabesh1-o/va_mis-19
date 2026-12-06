@@ -112,6 +112,6 @@ class MisDeviceInstallationLine(models.Model):
             else min(product_type.service_id.product_ids.mapped("quantity"))
         )
         if self.state == "installed":
-            move.quantity_done += product_quantity
+            move.quantity += product_quantity
         if self.state != "installed":
             move.quantity_done -= product_quantity
