@@ -76,7 +76,7 @@ class MisDeviceInstallationLine(models.Model):
                 )
                 if valid_moves:
                     for move in valid_moves:
-                        if not move.product_id.detailed_type == "consu":
+                        if move.product_id.type != "consu":
                             self._validate_product_availability(move)
                         self._update_quantity_done(move)
 
