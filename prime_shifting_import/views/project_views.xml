@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_task_kanban_prime_import" model="ir.ui.view">
+        <field name="name">project.task.kanban.prime.import</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="attributes">
+                <attribute name="js_class">prime_shifting_task_kanban</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>
