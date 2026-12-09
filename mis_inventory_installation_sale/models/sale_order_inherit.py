@@ -53,5 +53,5 @@ class StockPicking(models.Model):
                 order_line.qty_cancelled = canceled_service
             else:
                 if self.partner_id.is_customer:
-                    qty = sum(order_line.move_ids.mapped("reserved_availability"))
+                    qty = sum(order_line.move_ids.filtered(lambda move: move.picking_id in self).move_line_ids.mapped("quantity"))
                     order_line.qty_delivered += qty
