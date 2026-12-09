@@ -555,10 +555,10 @@ class MisDeviceRenewal(models.Model):
         partners = (
             self.env.ref(
                 "mis_device_renewal.group_mis_device_renewal_all_documents"
-            ).users.partner_id
+            ).user_ids.partner_id
             | self.env.ref(
                 "mis_device_renewal.group_mis_device_renewal_administrator"
-            ).users.partner_id
+            ).user_ids.partner_id
         )
         notification_ids = [
             (0, 0, {"res_partner_id": partner.id, "notification_type": "inbox"})
