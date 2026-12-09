@@ -901,10 +901,11 @@ class MisDeviceRenewal(models.Model):
         """
         for renewal in self:
             employee_ids = [
-                id
+                employee_id
                 for employee in vals.get("employee_ids", [])
-                for id in employee[2]
-                if id not in renewal.employee_ids.ids
+                if employee[0] == 6 and len(employee) > 2
+                for employee_id in employee[2]
+                if employee_id not in renewal.employee_ids.ids
             ]
             summary = _(f"Renewal {renewal.name} has been assigned.")
             user_ids = self.env["hr.employee"].browse(employee_ids).user_id
