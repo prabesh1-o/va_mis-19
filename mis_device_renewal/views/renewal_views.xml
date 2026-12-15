@@ -110,6 +110,9 @@
                         <button name="action_view_renewal" type="object" class="oe_stat_button" context="{'xml_id':'account.action_move_out_invoice_type'}" icon="fa-pencil-square-o">
                             <field name="invoice_count" widget="statinfo" />
                         </button>
+
+                        <!-- Customers Button -->
+                        <button name="action_view_customers" type="object" class="oe_stat_button" icon="fa-users" string="Customers"/>
                     </div>
                     <group>
                         <field name="invoice_count" invisible="1"/>

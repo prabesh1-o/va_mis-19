@@ -376,6 +376,18 @@ class MisDeviceRenewal(models.Model):
                 ]
         return action
 
+    def action_view_customers(self):
+        self.ensure_one()
+
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Customers"),
+            "res_model": "res.partner",
+            "view_mode": "list,form",
+            "domain": [("id", "in", self.customer_ids.ids)],
+            "target": "current",
+        }
+
     def update_inactive_renewals(self):
         """
         Deactivates renewals that have been in a completed stage for
